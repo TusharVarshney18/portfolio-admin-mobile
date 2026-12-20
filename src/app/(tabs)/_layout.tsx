@@ -66,6 +66,13 @@ export default function TabsLayout() {
         }}
       />
       <Tabs.Screen
+        name="game"
+        options={{
+          title: 'Game',
+          tabBarIcon: tabIcon('game-controller', 'game-controller-outline'),
+        }}
+      />
+      <Tabs.Screen
         name="settings"
         options={{
           title: 'Settings',

@@ -144,3 +144,67 @@ export const devices = {
   register: (token: string, platform = 'expo') =>
     api.post<{ id: string }>('/api/devices', { token, platform }),
 };
+
+// ── One Stroke game analytics (proxied via the backend) ──────────
+
+export interface OneStrokeAnalytics {
+  generatedAt: string;
+  rangeDays: number;
+  live: { activeNow: number; activeGames: number; waitingRooms: number };
+  visits: {
+    viewsInRange: number;
+    visitorsInRange: number;
+    viewsToday: number;
+    visitorsToday: number;
+    viewsAllTime: number;
+    visitorsAllTime: number;
+    byDay: { date: string; views: number; visitors: number }[];
+    topPages: { path: string; views: number }[];
+    topReferrers: { host: string; views: number }[];
+  };
+  players: {
+    total: number;
+    newToday: number;
+    newInRange: number;
+    dau: number;
+    wau: number;
+    mau: number;
+  };
+  games: {
+    total: number;
+    completed: number;
+    active: number;
+    inRange: number;
+    today: number;
+    completionRate: number;
+    avgDurationSeconds: number;
+    ghostGames: number;
+    teamGames: number;
+    byPack: { pack: string; games: number }[];
+  };
+  engagement: {
+    chainsTotal: number;
+    chainsInRange: number;
+    drawingsTotal: number;
+    guessesTotal: number;
+    exactGuesses: number;
+    exactGuessRate: number;
+  };
+  votes: { total: number; funny: number; cursed: number; genius: number; inRange: number };
+  social: {
+    reportsTotal: number;
+    messageReportsTotal: number;
+    teamsTotal: number;
+    teamMembersTotal: number;
+    roomsTotal: number;
+    chatMessagesTotal: number;
+    chatMutesTotal: number;
+    dailyStrokesTotal: number;
+  };
+  countries: { country: string; players: number }[];
+}
+
+export const onestroke = {
+  analytics: (days = 7) =>
+    api.get<OneStrokeAnalytics>(`/api/onestroke/analytics?days=${days}`),
+};
